@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Home.Modules/">
+    <Project Path="Accounting.Domain/Accounting.Domain.csproj" />
+  </Folder>
+</Solution>
