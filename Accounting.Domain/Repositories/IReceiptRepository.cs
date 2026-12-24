@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using TheManagementSystem.Domain.Entities;
-using TheManagementSystem.Domain.Enums;
+﻿using Accounting.Domain.Entites;
+using Accounting.Domain.Enums;
 
-namespace TheManagementSystem.Domain.Repositories
+namespace Accounting.Domain.Repositories
 {
     public interface IReceiptRepository
     {

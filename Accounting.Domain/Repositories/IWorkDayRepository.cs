@@ -1,9 +1,9 @@
-﻿using System;
+﻿using Accounting.Domain.Entites;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using TheManagementSystem.Domain.Entities;
 
-namespace TheManagementSystem.Domain.Repositories
+namespace Accounting.Domain.Repositories
 {
     public interface IWorkDayRepository
     {

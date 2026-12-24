@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/Home.Modules/">
+  <Folder Name="/Home.Modules/" />
+  <Folder Name="/Home.Modules/Home.Accounting/">
+    <Project Path="Accouning.Infrastructure/Accounting.Infrastructure.csproj" Id="585a3bc2-12b1-4e18-ae1d-5a33d7bcf5bb" />
     <Project Path="Accounting.Domain/Accounting.Domain.csproj" />
   </Folder>
 </Solution>
