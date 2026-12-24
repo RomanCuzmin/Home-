@@ -4,4 +4,7 @@
     <Project Path="Accouning.Infrastructure/Accounting.Infrastructure.csproj" Id="585a3bc2-12b1-4e18-ae1d-5a33d7bcf5bb" />
     <Project Path="Accounting.Domain/Accounting.Domain.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Accounting.Tests/Accounting.Tests.csproj" Id="677d269d-dce6-407b-a0b6-86c090fe366b" />
+  </Folder>
 </Solution>
