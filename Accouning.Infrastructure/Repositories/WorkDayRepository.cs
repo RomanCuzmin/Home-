@@ -1,16 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Accouning.Infrastructure;
+using Accounting.Domain.Entites;
+using Accounting.Domain.Repositories;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using TheManagementSystem.Domain.Entities;
-using TheManagementSystem.Domain.Repositories;
-
-namespace TheManagemmentSystem.Infrastructure.Repositories;
+namespace Accounting.Infrastructure.Repositories;
 
 public class WorkDayRepository : IWorkDayRepository
 {
-    private readonly ApplicationDbContext _context;
-    public WorkDayRepository(ApplicationDbContext context) => _context = context ?? throw new ArgumentNullException(nameof(context));
+    private readonly AccountingDbContext _context;
+    public WorkDayRepository(AccountingDbContext context) => _context = context ?? throw new ArgumentNullException(nameof(context));
     public async Task<List<WorkDay>> GetAllWorkDaysAsync() => await _context.WorkDays.ToListAsync();
     public async Task<WorkDay?> GetWorkDayByIdAsync(int id) => await _context.WorkDays.SingleOrDefaultAsync(x => x.Id == id);
     public async Task<List<WorkDay>> GetWorkDaysByPlaceOfWorkIdAsync(int plaseOfWorkId) => await _context.WorkDays.Where(x => x.PlaseOfWorkId == plaseOfWorkId).ToListAsync();
