@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using TheManagementSystem.Domain.Entities;
+﻿using Accounting.Domain.Entites;
 
-namespace TheManagementSystem.Domain.Repositories
+namespace Accounting.Domain.Repositories
 {
     public interface IPlaseOfWorkRepository
     {

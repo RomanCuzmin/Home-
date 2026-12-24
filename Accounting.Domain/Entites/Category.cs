@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Accounting.Domain.Enums;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Transactions;
