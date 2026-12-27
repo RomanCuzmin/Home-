@@ -14,13 +14,13 @@ public class WorkDayRepository : IWorkDayRepository
     public async Task<List<WorkDay>> GetAllWorkDaysAsync() => await _context.WorkDays.ToListAsync();
     public async Task<WorkDay?> GetWorkDayByIdAsync(int id) => await _context.WorkDays.SingleOrDefaultAsync(x => x.Id == id);
     public async Task<List<WorkDay>> GetWorkDaysByPlaceOfWorkIdAsync(int plaseOfWorkId) => await _context.WorkDays.Where(x => x.PlaseOfWorkId == plaseOfWorkId).ToListAsync();
-    public Task<List<WorkDay>> GetWorkDaysByPayStubIdAsync(int billingStatementId) => _context.WorkDays.Where(x => x.BillingStatementId == billingStatementId).ToListAsync();
+    public Task<List<WorkDay>> GetWorkDaysByPayStubIdAsync(int billingStatementId) => _context.WorkDays.Where(x => x.PayStubId == billingStatementId).ToListAsync();
     public async Task<List<WorkDay>> GetWorkDaysByDateAsync(DateOnly date) => await _context.WorkDays.Where(x => x.Date == date).ToListAsync();
     public async Task<List<WorkDay>> GetWorkDaysByTotalWorkHoursAsync(int totalWorkHours) => await _context.WorkDays.Where(x => x.TotalWorkHours == totalWorkHours).ToListAsync();
     public async Task<List<WorkDay>> GetUserWorkDaysAsync(int userId) => await _context.WorkDays.Where(x =>x.UserId == userId).ToListAsync();
     public async Task<WorkDay?> GetUserWorkDayByIdAndUserId(int id, int userId) => await _context.WorkDays.SingleOrDefaultAsync(x => x.Id == id && x.UserId == userId);
     public async Task<List<WorkDay>> GetUserWorkDaysByPlaceOfWorkIdAsync(int plaseOfWorkId, int userId) => await _context.WorkDays.Where(x => x.PlaseOfWorkId == plaseOfWorkId && x.UserId == userId).ToListAsync(); 
-    public async Task<List<WorkDay>> GetUserWorkDaysByPayStubIdAsync(int billingStatementId, int userId) => await _context.WorkDays.Where(x => x.BillingStatementId == billingStatementId && x.UserId == userId).ToListAsync();
+    public async Task<List<WorkDay>> GetUserWorkDaysByPayStubIdAsync(int billingStatementId, int userId) => await _context.WorkDays.Where(x => x.PayStubId == billingStatementId && x.UserId == userId).ToListAsync();
     public async Task<List<WorkDay>> GetUserWorkDaysByDateAsync(DateOnly date, int userId) => await _context.WorkDays.Where(x => x.Date == date && x.UserId == userId).ToListAsync();
     public async Task<List<WorkDay>> GetUserIdWorkDaysByTotalWorkHoursAsync(int totalWorkHours, int userId) => await _context.WorkDays.Where(x => x.TotalWorkHours == totalWorkHours && x.UserId == userId).ToListAsync();
     public async Task<List<WorkDay>> GetAllWorkDaysWithLoadDataAsync() => await _context.WorkDays
@@ -39,7 +39,7 @@ public class WorkDayRepository : IWorkDayRepository
     public async Task<List<WorkDay>> GetWorkDaysByPayStubIdWithLoadDataAsync(int billingStatementId) => await _context.WorkDays
                                                                                                                  .Include(x => x.PlaseOfWork)
                                                                                                                  .Include(x => x.PayStubs)
-                                                                                                                 .Where(x => x.BillingStatementId == billingStatementId)
+                                                                                                                 .Where(x => x.PayStubId == billingStatementId)
                                                                                                                  .ToListAsync();
     public async Task<List<WorkDay>> GetWorkDaysByDateWithLoadDataAsync(DateOnly date) => await _context.WorkDays
                                                                                                         .Include(x => x.PlaseOfWork)
@@ -68,7 +68,7 @@ public class WorkDayRepository : IWorkDayRepository
     public async Task<List<WorkDay>> GetUserWorkDaysByBillingStatementIdWithLoadDataAsync(int billingStatementId, int userId) => await _context.WorkDays
                                                                                                                                                .Include(x => x.PlaseOfWork)
                                                                                                                                                .Include(x => x.PayStubs)
-                                                                                                                                               .Where(x => x.BillingStatementId == billingStatementId && x.UserId == userId)
+                                                                                                                                               .Where(x => x.PayStubId == billingStatementId && x.UserId == userId)
                                                                                                                                                .ToListAsync();
     public async Task<List<WorkDay>> GetUserWorkDaysByTotalWorkHoursWithLoadDataAsync(int totalWorkHours, int userId) => await _context.WorkDays
                                                                                                                                        .Include(x => x.PlaseOfWork)

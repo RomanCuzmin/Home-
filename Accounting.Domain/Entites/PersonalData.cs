@@ -8,7 +8,7 @@ namespace Accounting.Domain.Entites
     {
         public int Id { get; set; }
         public string Name { get; set; }
-        public string SurName { get; set; }
+        public string Surname { get; set; }
         public string Patronymic { get; set; }
         public int UserId { get; set; }
         public User User { get; set; }

@@ -9,7 +9,7 @@ namespace Accounting.Domain.Entites
         public int Id { get; set; }
         public int UserId { get; set; }
         public int PlaseOfWorkId { get; set; }
-        public int BillingStatementId { get; set; }
+        public int PayStubId { get; set; }
         public DateOnly Date { get; set; }
         public short HourlyRate { get; set; }
         public short TotalWorkHours { get; set; }
