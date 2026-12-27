@@ -43,7 +43,7 @@ namespace Accounting.Tests.Repositories.Infrastucture
             {
                 Id = 1,
                 Name = "testName1",
-                SurName = "testSurName1",
+                Surname = "testSurName1",
                 Patronymic = "testPatronymic1",
                 UserId = user1.Id,
                 User = user1,
@@ -53,7 +53,7 @@ namespace Accounting.Tests.Repositories.Infrastucture
             {
                 Id = 2,
                 Name = "testName2",
-                SurName = "testSurName2",
+                Surname = "testSurName2",
                 Patronymic = "testPatronymic2",
                 UserId = user1.Id,
                 User = user1,
@@ -63,7 +63,7 @@ namespace Accounting.Tests.Repositories.Infrastucture
             {
                 Id = 3,
                 Name = "testName3",
-                SurName = "testSurName3",
+                Surname = "testSurName3",
                 Patronymic = "testPatronymic3",
                 UserId = user3.Id,
                 User = user3
@@ -80,7 +80,7 @@ namespace Accounting.Tests.Repositories.Infrastucture
             {
                 Id = 100,
                 Name = "testName100",
-                SurName = "testSurName100",
+                Surname = "testSurName100",
                 Patronymic = "testPatronymic100"
             };
         }

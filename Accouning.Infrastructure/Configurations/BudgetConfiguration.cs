@@ -11,20 +11,37 @@ namespace Accounting.Infrastructure.Configurations
     {
         public void Configure(EntityTypeBuilder<Budget> builder)
         {
-            builder.ToTable("Budgets");
+            builder.ToTable("Budgets", x =>
+            {
+                x.HasCheckConstraint("CK_Budgets_PlannedAmount", "\"PlannedAmount\" >= 0");
+            });
             builder.HasKey(x => x.Id)
                    .HasName("PK_Budgets");
             builder.Property(x => x.Id)
                    .HasColumnName("Id")
                    .UseIdentityColumn();
+            builder.Property(x => x.PlannedAmount)
+                   .HasColumnName("PlannedAmount")
+                   .IsRequired()
+                   .HasPrecision(18, 2);
+            builder.Property(x => x.StartDate)
+                   .HasColumnName("StartDate")
+                   .IsRequired();
+            builder.Property(x => x.EndDate)
+                   .HasColumnName("EndDate")
+                   .IsRequired();
+            builder.Property(x => x.StartDate)
+                   .HasColumnName("StartDate")
+                   .IsRequired();
+            builder.HasOne(x => x.User)
+                   .WithMany(x => x.Budgets)
+                   .HasForeignKey(x => x.UserId)
+                   .OnDelete(DeleteBehavior.Restrict);
+            builder.HasOne(x => x.User)
+                   .WithMany(x => x.Budgets)
+                   .HasForeignKey(x => x.UserId)
+                   .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }
-//public int Id { get; set; }
-//public decimal PlannedAmount { get; set; }
-//public DateOnly StartDate { get; set; }
-//public DateOnly EndDate { get; set; }
-//public int UserId { get; set; }
-//public User User { get; set; }
-//public int CategoryId { get; set; }
-//public Category Category { get; set; }
